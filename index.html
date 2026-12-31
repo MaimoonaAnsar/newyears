@@ -12,7 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
-:root{--wine:#702b3b;--wine-dark:#481b29;--cream:#f5eddf;--paper:#fffaf0;--ink:#44332d;--gold:#bd9561}
+:root {
+ --wine:#702b3b;
+ --wine-dark:#481b29;
+ --cream:#f5eddf;
+ --paper:#fffaf0;
+ --ink:#44332d;
+ --gold:#bd9561;
+}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#e8dfd1;color:var(--ink);font-family:"DM Sans",sans-serif}
 button,input,textarea,select{font:inherit}
@@ -33,72 +40,15 @@ button{cursor:pointer}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--wine)}
 .field small{display:block;margin-top:6px;color:#99877c;font-size:11px}
 
-/* MEMORIES UPLOAD SECTION */
-
-.memories-decor{
-    position:relative;
-    padding:32px 20px;
-    border:1px solid #e7d7c8;
-    border-radius:14px;
-    background:linear-gradient(145deg,#fffaf3,#f2e5d8);
-    overflow:hidden;
-}
-
-.photo-grid{
-    position:relative;
-    z-index:2;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px;
-    max-width:360px;
-    margin:auto;
-}
-
-.photo-slot{
-    position:relative;
-    aspect-ratio:1;
-    overflow:hidden;
-    border:1px dashed #b99b88;
-    border-radius:12px;
-    background:#fffaf4;
-    box-shadow:0 4px 12px #76513a12;
-}
-
-.photo-slot input{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    opacity:0;
-    cursor:pointer;
-}
-
-.photo-slot img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.photo-slot span{
-    position:absolute;
-    inset:0;
-    display:grid;
-    place-items:center;
-    color:#a47c79;
-    font-size:30px;
-    pointer-events:none;
-}
-
-.decor-heart,.decor-sparkle{
-    position:absolute;
-    pointer-events:none;
-    color:#b77d82;
-    opacity:.65;
-}
-
+.memories-decor{position:relative;padding:32px 20px;border:1px solid #e7d7c8;border-radius:14px;background:linear-gradient(145deg,#fffaf3,#f2e5d8);overflow:hidden}
+.photo-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:360px;margin:auto}
+.photo-slot{position:relative;aspect-ratio:1;overflow:hidden;border:1px dashed #b99b88;border-radius:12px;background:#fffaf4;box-shadow:0 4px 12px #76513a12}
+.photo-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.photo-slot span{position:absolute;inset:0;display:grid;place-items:center;color:#a47c79;font-size:30px;pointer-events:none}
+.decor-heart,.decor-sparkle{position:absolute;pointer-events:none;color:#b77d82;opacity:.65}
 .decor-heart{font-size:25px}
 .decor-sparkle{color:#bd9561;font-size:23px}
-
 .heart-one{top:12px;left:20px;transform:rotate(-15deg)}
 .heart-two{right:22px;top:48px;font-size:17px;transform:rotate(12deg)}
 .heart-three{bottom:12px;left:48%;font-size:17px}
@@ -161,19 +111,19 @@ button{cursor:pointer}
 .postcard-actions .light{border:1px solid #a98b73;background:transparent;color:var(--wine)}
 
 @media(max-width:520px){
-.creator-card{padding:25px 20px}
-.letter-paper{min-height:570px}
-.postcard-inner{padding:17px}
-.photo-frame img{height:110px}
-.postcard{padding:12px}
-.memories-decor{padding:28px 14px}
-.photo-grid{gap:12px}
+ .creator-card{padding:25px 20px}
+ .letter-paper{min-height:570px}
+ .postcard-inner{padding:17px}
+ .photo-frame img{height:110px}
+ .postcard{padding:12px}
+ .memories-decor{padding:28px 14px}
+ .photo-grid{gap:12px}
 }
 @media print{
-body{background:white}
-.postcard-actions{display:none!important}
-#postcardScreen{padding:0;background:white}
-.postcard{width:100%;box-shadow:none;transform:none}
+ body{background:white}
+ .postcard-actions{display:none!important}
+ #postcardScreen{padding:0;background:white}
+ .postcard{width:100%;box-shadow:none;transform:none}
 }
 </style>
 </head>
@@ -194,27 +144,24 @@ body{background:white}
 
 <div class="field">
 <label>ADD YOUR MEMORIES</label>
-
 <div class="memories-decor">
-    <span class="decor-heart heart-one">♡</span>
-    <span class="decor-sparkle sparkle-one">✦</span>
-    <span class="decor-heart heart-two">♥</span>
-    <span class="decor-sparkle sparkle-two">✧</span>
-    <span class="decor-heart heart-three">♡</span>
+<span class="decor-heart heart-one">♡</span>
+<span class="decor-sparkle sparkle-one">✦</span>
+<span class="decor-heart heart-two">♥</span>
+<span class="decor-sparkle sparkle-two">✧</span>
+<span class="decor-heart heart-three">♡</span>
 
-    <div class="photo-grid" id="photoGrid">
-        <div class="photo-slot">
-            <span>+</span>
-            <input type="file" accept="image/*" aria-label="Add memory photo 1">
-        </div>
-
-        <div class="photo-slot">
-            <span>+</span>
-            <input type="file" accept="image/*" aria-label="Add memory photo 2">
-        </div>
-    </div>
+<div class="photo-grid" id="photoGrid">
+<div class="photo-slot">
+<span>+</span>
+<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Add memory photo 1">
 </div>
-
+<div class="photo-slot">
+<span>+</span>
+<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Add memory photo 2">
+</div>
+</div>
+</div>
 <small>Choose up to two favourite memories to include in your surprise ♡</small>
 </div>
 
@@ -226,7 +173,7 @@ body{background:white}
 <div class="field">
 <label for="note">YOUR PERSONAL MESSAGE</label>
 <textarea id="note" placeholder="Write something from your heart..." maxlength="1400"></textarea>
-<small>Keep your message under 1,400 characters so the shared link stays manageable.</small>
+<small>Keep your message under 1,400 characters.</small>
 </div>
 
 <div class="field">
@@ -262,7 +209,6 @@ body{background:white}
 <p>A little letter, just for you...</p>
 <small>Something special is waiting inside</small>
 </div>
-
 <div class="envelope-stage" id="envelopeStage">
 <div class="envelope">
 <div class="env-back"></div>
@@ -274,7 +220,6 @@ body{background:white}
 <div class="wax-seal">♥</div>
 </div>
 </div>
-
 <button class="open-envelope-btn" id="openEnvelopeBtn">OPEN YOUR LETTER ♡</button>
 </section>
 
@@ -285,7 +230,6 @@ body{background:white}
 <div class="letter-body" id="letterBody"></div>
 <div class="letter-sign" id="letterSignature"></div>
 </article>
-
 <div class="letter-actions">
 <button id="showPostcardBtn">A LITTLE MORE FOR YOU →</button>
 </div>
@@ -294,22 +238,17 @@ body{background:white}
 <section id="postcardScreen" class="screen" hidden>
 <article class="postcard" id="postcard">
 <div class="postcard-inner">
-
 <div class="postcard-top">
 <span>A collection of memories</span>
 <span id="postcardDate">31.12.2026</span>
 </div>
-
 <h1 id="postcardTitle">Hello, 2027.</h1>
 <div class="postcard-subtitle" id="postcardSubtitle">A new chapter, with you in it.</div>
-
 <div class="photo-layout" id="finalPhotos"></div>
 <div class="postcard-note" id="postcardNote"></div>
 <div class="postcard-footer" id="postcardFrom"></div>
-
 </div>
 </article>
-
 <div class="postcard-actions">
 <button id="downloadBtn">SAVE POSTCARD ↓</button>
 <button class="light" id="shareBtn">COPY SHORT SURPRISE LINK ♡</button>
@@ -320,773 +259,779 @@ body{background:white}
 <script>
 "use strict";
 
+/* CLOUDINARY CONFIGURATION */
+
+const CLOUDINARY_CLOUD_NAME = "x0uf9kft";
+const CLOUDINARY_UPLOAD_PRESET = "newyear";
+
+const CLOUDINARY_UPLOAD_URL =
+`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
 const $ = id => document.getElementById(id);
 
 let photos = [null,null];
 let surprise = null;
 
 const palettes = {
-wine:{main:"#702b3b",dark:"#481b29"},
-olive:{main:"#65704b",dark:"#414a30"},
-navy:{main:"#344c68",dark:"#202e43"}
+ wine:{main:"#702b3b",dark:"#481b29"},
+ olive:{main:"#65704b",dark:"#414a30"},
+ navy:{main:"#344c68",dark:"#202e43"}
 };
 
-const MAX_SHARE_BYTES = 850 * 1024;
-const MAX_SHORT_URL_LENGTH = 5000;
-
-/* STATUS AND SCREEN MANAGEMENT */
+/* STATUS AND SCREENS */
 
 function setStatus(message,isError=false){
-$("shareStatus").textContent=message;
-$("shareStatus").style.color=isError?"#a33b3b":"#86766d";
+ $("shareStatus").textContent=message;
+ $("shareStatus").style.color=isError?"#a33b3b":"#86766d";
 }
 
 function showScreen(id){
-["creator","envelopeScreen","letterScreen","postcardScreen"].forEach(screen=>{
-$(screen).hidden=screen!==id;
-});
-window.scrollTo({top:0,behavior:"smooth"});
+ ["creator","envelopeScreen","letterScreen","postcardScreen"].forEach(screen=>{
+  $(screen).hidden=screen!==id;
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* IMAGE COMPRESSION */
 
 function fileToCompressedDataURL(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
 
-reader.onerror=()=>reject(new Error("The selected image could not be read."));
+  reader.onerror=()=>reject(new Error("The selected image could not be read."));
 
-reader.onload=()=>{
-const img=new Image();
+  reader.onload=()=>{
+   const img=new Image();
 
-img.onerror=()=>reject(new Error("That image could not be opened. Try another photo."));
+   img.onerror=()=>reject(new Error("That image could not be opened."));
 
-img.onload=()=>{
-const maxSide=900;
-const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+   img.onload=()=>{
+    const maxSide=1200;
+    const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
 
-const canvas=document.createElement("canvas");
-canvas.width=Math.max(1,Math.round(img.width*scale));
-canvas.height=Math.max(1,Math.round(img.height*scale));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
 
-const ctx=canvas.getContext("2d");
-ctx.fillStyle="#ffffff";
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
 
-resolve(canvas.toDataURL("image/jpeg",0.66));
-};
+    resolve(canvas.toDataURL("image/jpeg",0.78));
+   };
 
-img.src=reader.result;
-};
+   img.src=reader.result;
+  };
 
-reader.readAsDataURL(file);
-});
+  reader.readAsDataURL(file);
+ });
 }
+
+/* PHOTO SELECTION AND PREVIEW */
 
 document.querySelectorAll(".photo-slot input").forEach((input,index)=>{
 
-input.addEventListener("change",async event=>{
+ input.addEventListener("change",async event=>{
 
-const file=event.target.files&&event.target.files[0];
-if(!file)return;
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
 
-if(!file.type.startsWith("image/")){
-alert("Please choose an image file.");
-input.value="";
-return;
-}
+  if(!file.type.startsWith("image/")){
+   alert("Please choose an image file.");
+   input.value="";
+   return;
+  }
 
-if(file.size>15*1024*1024){
-alert("Please choose a photo smaller than 15 MB.");
-input.value="";
-return;
-}
+  if(file.size>15*1024*1024){
+   alert("Please choose a photo smaller than 15 MB.");
+   input.value="";
+   return;
+  }
 
-const slot=input.parentElement;
-slot.querySelector("span").textContent="…";
+  const slot=input.parentElement;
+  slot.querySelector("span").textContent="…";
 
-try{
+  try{
+   const compressed=await fileToCompressedDataURL(file);
+   photos[index]=compressed;
 
-const compressed=await fileToCompressedDataURL(file);
-photos[index]=compressed;
+   let img=slot.querySelector("img");
 
-let img=slot.querySelector("img");
+   if(!img){
+    img=document.createElement("img");
+    slot.appendChild(img);
+   }
 
-if(!img){
-img=document.createElement("img");
-slot.appendChild(img);
-}
+   img.src=compressed;
+   slot.querySelector("span").style.display="none";
 
-img.src=compressed;
-slot.querySelector("span").style.display="none";
+   setStatus("Photo added! It will upload automatically when you create your surprise ♡");
 
-setStatus("Photo added and optimised for sharing ♡");
-
-}catch(error){
-
-alert(error.message||"Could not process that photo.");
-input.value="";
-slot.querySelector("span").textContent="+";
-
-}
-
+  }catch(error){
+   alert(error.message||"Could not process that photo.");
+   input.value="";
+   slot.querySelector("span").textContent="+";
+  }
+ });
 });
 
-});
+/* AUTOMATIC CLOUDINARY UPLOAD */
+
+async function uploadToCloudinary(dataURL,index){
+
+ const formData=new FormData();
+
+ formData.append("file",dataURL);
+ formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+
+ // Optional folder for organising uploaded surprise photos.
+ formData.append("folder","newyear_surprises");
+
+ const response=await fetch(CLOUDINARY_UPLOAD_URL,{
+  method:"POST",
+  body:formData
+ });
+
+ const result=await response.json();
+
+ if(!response.ok){
+  throw new Error(
+   result.error?.message||`Photo ${index+1} could not be uploaded.`
+  );
+ }
+
+ if(!result.secure_url){
+  throw new Error("Cloudinary did not return an image URL.");
+ }
+
+ return result.secure_url;
+}
+
+async function uploadAllPhotos(){
+
+ const selectedPhotos=photos.filter(Boolean);
+
+ if(!selectedPhotos.length){
+  return [];
+ }
+
+ const uploaded=[];
+
+ for(let i=0;i<selectedPhotos.length;i++){
+
+  setStatus(`Uploading photo ${i+1} of ${selectedPhotos.length} to Cloudinary... ♡`);
+
+  const url=await uploadToCloudinary(selectedPhotos[i],i);
+  uploaded.push(url);
+ }
+
+ return uploaded;
+}
 
 /* FORM DATA */
 
 function getFormData(){
-return{
-to:$("to").value.trim()||"Someone special",
-were:$("were").value.trim(),
-note:$("note").value.trim(),
-from:$("from").value.trim()||"Someone who cares",
-colour:$("colour").value,
-photoStyle:$("photoStyle").value,
-photos:photos.filter(Boolean).slice(0,2)
-};
+ return{
+  to:$("to").value.trim()||"Someone special",
+  were:$("were").value.trim(),
+  note:$("note").value.trim(),
+  from:$("from").value.trim()||"Someone who cares",
+  colour:$("colour").value,
+  photoStyle:$("photoStyle").value,
+  photos:[]
+ };
 }
 
 function applyPalette(data){
-const palette=palettes[data.colour]||palettes.wine;
-document.documentElement.style.setProperty("--wine",palette.main);
-document.documentElement.style.setProperty("--wine-dark",palette.dark);
+ const palette=palettes[data.colour]||palettes.wine;
+ document.documentElement.style.setProperty("--wine",palette.main);
+ document.documentElement.style.setProperty("--wine-dark",palette.dark);
 }
 
 /* LETTER AND POSTCARD */
 
 function updateLetterAndPostcard(data){
 
-$("letterGreeting").textContent=`Dear ${data.to},`;
+ $("letterGreeting").textContent=`Dear ${data.to},`;
 
-const relationship=data.were
-?`You have been ${data.were} to me, and that means more than words can explain.\n\n`
-:"";
+ const relationship=data.were
+  ?`You have been ${data.were} to me, and that means more than words can explain.\n\n`
+  :"";
 
-const message=data.note||"As this year comes to an end, I just wanted to remind you how much you mean to me. Thank you for being part of my story. I hope the coming year brings you happiness, peace, and everything your heart wishes for.";
+ const message=data.note||"As this year comes to an end, I just wanted to remind you how much you mean to me. Thank you for being part of my story. I hope the coming year brings you happiness, peace, and everything your heart wishes for.";
 
-$("letterBody").textContent=
-`Before this year ends, I wanted to leave you with a little something.\n\n${relationship}${message}\n\nHere's to new memories, little moments, and another year of life. I hope 2027 is kind to you.`;
+ $("letterBody").textContent=
+ `Before this year ends, I wanted to leave you with a little something.\n\n${relationship}${message}\n\nHere's to new memories, little moments, and another year of life. I hope 2027 is kind to you.`;
 
-$("letterSignature").textContent=`With love,\n${data.from}`;
+ $("letterSignature").textContent=`With love,\n${data.from}`;
 
-$("postcardTitle").textContent="Hello, 2027.";
-$("postcardSubtitle").textContent=`To ${data.to}, with love.`;
+ $("postcardTitle").textContent="Hello, 2027.";
+ $("postcardSubtitle").textContent=`To ${data.to}, with love.`;
 
-$("postcardNote").textContent=data.were
-?`To my ${data.were} — here's to another year of memories.`
-:"A little reminder that you are appreciated.";
+ $("postcardNote").textContent=data.were
+  ?`To my ${data.were} — here's to another year of memories.`
+  :"A little reminder that you are appreciated.";
 
-$("postcardFrom").textContent=`Made with love, ${data.from} ♡`;
+ $("postcardFrom").textContent=`Made with love, ${data.from} ♡`;
 
-renderPhotos(data);
+ renderPhotos(data);
 }
 
 function createSurprise(data){
 
-surprise=data;
+ surprise=data;
 
-applyPalette(data);
-updateLetterAndPostcard(data);
+ applyPalette(data);
+ updateLetterAndPostcard(data);
 
-showScreen("envelopeScreen");
+ showScreen("envelopeScreen");
 
-$("envelopeStage").classList.remove("opening");
-$("openEnvelopeBtn").disabled=false;
-$("openEnvelopeBtn").textContent="OPEN YOUR LETTER ♡";
-
+ $("envelopeStage").classList.remove("opening");
+ $("openEnvelopeBtn").disabled=false;
+ $("openEnvelopeBtn").textContent="OPEN YOUR LETTER ♡";
 }
 
 /* PHOTO RENDERING */
 
 function renderPhotos(data){
 
-const container=$("finalPhotos");
-container.replaceChildren();
+ const container=$("finalPhotos");
+ container.replaceChildren();
 
-if(!data.photos.length){
+ if(!data.photos.length){
+  const empty=document.createElement("div");
+  empty.className="photo-frame empty";
+  empty.style.gridColumn="1 / -1";
+  empty.textContent="Our memories ♡";
+  container.appendChild(empty);
+  return;
+ }
 
-const empty=document.createElement("div");
-empty.className="photo-frame empty";
-empty.style.gridColumn="1 / -1";
-empty.textContent="Our memories ♡";
-container.appendChild(empty);
+ const filter=data.photoStyle==="bw"?"grayscale(100%)":"none";
 
-return;
+ data.photos.slice(0,2).forEach((src,index)=>{
+
+  const frame=document.createElement("div");
+  frame.className="photo-frame";
+
+  const img=document.createElement("img");
+  img.src=src;
+  img.alt=`Memory ${index+1}`;
+  img.style.filter=filter;
+
+  frame.appendChild(img);
+  container.appendChild(frame);
+ });
 }
 
-const filter=data.photoStyle==="bw"?"grayscale(100%)":"none";
+/* CREATE BUTTON - AUTOMATIC UPLOAD */
 
-data.photos.slice(0,2).forEach((src,index)=>{
+$("createBtn").addEventListener("click",async()=>{
 
-const frame=document.createElement("div");
-frame.className="photo-frame";
+ const button=$("createBtn");
 
-const img=document.createElement("img");
-img.src=src;
-img.alt=`Memory ${index+1}`;
-img.style.filter=filter;
+ if(button.disabled)return;
 
-frame.appendChild(img);
-container.appendChild(frame);
+ button.disabled=true;
+ button.textContent="PREPARING YOUR SURPRISE...";
 
+ try{
+
+  const data=getFormData();
+
+  // Upload images automatically before creating the surprise.
+  data.photos=await uploadAllPhotos();
+
+  createSurprise(data);
+
+  setStatus("");
+
+ }catch(error){
+
+  console.error("Surprise creation error:",error);
+
+  setStatus(
+   error.message||"Something went wrong while uploading your photos.",
+   true
+  );
+
+  alert(error.message||"Could not create your surprise. Please try again.");
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="CREATE THE SURPRISE ♡";
+
+ }
 });
 
-}
-
-/* MAIN BUTTONS */
-
-$("createBtn").addEventListener("click",()=>{
-
-createSurprise(getFormData());
-setStatus("");
-
-});
+/* ENVELOPE */
 
 $("openEnvelopeBtn").addEventListener("click",()=>{
 
-if(!surprise)return;
+ if(!surprise)return;
 
-$("openEnvelopeBtn").disabled=true;
-$("openEnvelopeBtn").textContent="OPENING...";
+ $("openEnvelopeBtn").disabled=true;
+ $("openEnvelopeBtn").textContent="OPENING...";
 
-$("envelopeStage").classList.add("opening");
+ $("envelopeStage").classList.add("opening");
 
-setTimeout(()=>showScreen("letterScreen"),1600);
-
+ setTimeout(()=>showScreen("letterScreen"),1600);
 });
 
 $("showPostcardBtn").addEventListener("click",()=>{
-showScreen("postcardScreen");
+ showScreen("postcardScreen");
 });
+
+/* RESET */
 
 $("backBtn").addEventListener("click",()=>{
 
-surprise=null;
-photos=[null,null];
+ surprise=null;
+ photos=[null,null];
 
-document.querySelectorAll(".photo-slot").forEach(slot=>{
+ document.querySelectorAll(".photo-slot").forEach(slot=>{
 
-const img=slot.querySelector("img");
-if(img)img.remove();
+  const img=slot.querySelector("img");
+  if(img)img.remove();
 
-const span=slot.querySelector("span");
-span.style.display="grid";
-span.textContent="+";
+  const span=slot.querySelector("span");
+  span.style.display="grid";
+  span.textContent="+";
 
-slot.querySelector("input").value="";
+  slot.querySelector("input").value="";
+ });
 
-});
+ $("shareBtn").textContent="COPY SHORT SURPRISE LINK ♡";
+ $("shareBtn").disabled=false;
 
-$("shareBtn").textContent="COPY SHORT SURPRISE LINK ♡";
-$("shareBtn").disabled=false;
-
-setStatus("");
-showScreen("creator");
-
+ setStatus("");
+ showScreen("creator");
 });
 
 /* URL ENCODING */
 
 function encodeBase64Url(text){
 
-const bytes=new TextEncoder().encode(text);
-let binary="";
+ const bytes=new TextEncoder().encode(text);
+ let binary="";
 
-for(let i=0;i<bytes.length;i+=0x8000){
-binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
-}
+ for(let i=0;i<bytes.length;i+=0x8000){
+  binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+ }
 
-return btoa(binary)
-.replace(/\+/g,"-")
-.replace(/\//g,"_")
-.replace(/=+$/,"");
-
+ return btoa(binary)
+  .replace(/\+/g,"-")
+  .replace(/\//g,"_")
+  .replace(/=+$/,"");
 }
 
 function decodeBase64Url(encoded){
 
-let base64=encoded.replace(/-/g,"+").replace(/_/g,"/");
+ let base64=encoded.replace(/-/g,"+").replace(/_/g,"/");
 
-while(base64.length%4){
-base64+="=";
+ while(base64.length%4){
+  base64+="=";
+ }
+
+ const binary=atob(base64);
+ const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
+
+ return new TextDecoder().decode(bytes);
 }
 
-const binary=atob(base64);
-
-const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
-
-return new TextDecoder().decode(bytes);
-
-}
-
-/* CREATE ORIGINAL SHARE LINK */
+/* CREATE SHARE LINK */
 
 function createShareLink(){
 
-if(!surprise)return null;
+ if(!surprise)return null;
 
-try{
+ try{
 
-const json=JSON.stringify(surprise);
+  // The photos are now HTTPS URLs, not embedded image data.
+  const json=JSON.stringify(surprise);
+  const encoded=encodeBase64Url(json);
 
-const bytes=new Blob([json]).size;
+  return `${location.origin}${location.pathname}?t=${encoded}`;
 
-if(bytes>MAX_SHARE_BYTES){
+ }catch(error){
 
-alert("This surprise is too large to share reliably. Try using fewer photos or smaller original images.");
-return null;
-
+  alert("Could not create the link. Please try again.");
+  return null;
+ }
 }
 
-const encoded=encodeBase64Url(json);
-
-return `${location.origin}${location.pathname}?t=${encoded}`;
-
-}catch(error){
-
-alert("Could not create the link. Try using fewer photos.");
-return null;
-
-}
-
-}
-
-/* URL SHORTENING API: IS.GD */
+/* SHORTEN LINK */
 
 function shortenWithIsGd(longUrl){
 
-return new Promise((resolve,reject)=>{
+ return new Promise((resolve,reject)=>{
 
-if(longUrl.length>MAX_SHORT_URL_LENGTH){
+  const callbackName=
+   "shortenCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000);
 
-reject(new Error("The link is too large for the shortening service."));
-return;
+  const script=document.createElement("script");
 
+  let finished=false;
+
+  const cleanup=()=>{
+   if(finished)return;
+   finished=true;
+   delete window[callbackName];
+   script.remove();
+   clearTimeout(timeout);
+  };
+
+  const timeout=setTimeout(()=>{
+   cleanup();
+   reject(new Error("Shortening service timed out."));
+  },15000);
+
+  window[callbackName]=(response)=>{
+
+   cleanup();
+
+   if(response&&response.shorturl){
+    resolve(response.shorturl);
+   }else{
+    reject(new Error(response?.errormessage||"Could not shorten the link."));
+   }
+  };
+
+  script.onerror=()=>{
+   cleanup();
+   reject(new Error("Shortening service unavailable."));
+  };
+
+  script.src=
+   "https://is.gd/create.php?format=json"+
+   "&callback="+encodeURIComponent(callbackName)+
+   "&url="+encodeURIComponent(longUrl);
+
+  document.head.appendChild(script);
+ });
 }
 
-const callbackName=
-"shortenCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000);
-
-const script=document.createElement("script");
-
-let finished=false;
-
-const cleanup=()=>{
-
-if(finished)return;
-finished=true;
-
-delete window[callbackName];
-script.remove();
-clearTimeout(timeout);
-
-};
-
-const timeout=setTimeout(()=>{
-
-cleanup();
-reject(new Error("Shortening service timed out."));
-
-},15000);
-
-window[callbackName]=(response)=>{
-
-cleanup();
-
-if(response&&response.shorturl){
-
-resolve(response.shorturl);
-
-}else{
-
-reject(new Error(
-response?.errormessage||"Could not shorten the link."
-));
-
-}
-
-};
-
-script.onerror=()=>{
-
-cleanup();
-reject(new Error("Shortening service unavailable."));
-
-};
-
-script.src=
-"https://is.gd/create.php?format=json"+
-"&callback="+encodeURIComponent(callbackName)+
-"&url="+encodeURIComponent(longUrl);
-
-document.head.appendChild(script);
-
-});
-
-}
-
-/* COPY FALLBACK */
+/* COPY LINK */
 
 async function copyToClipboard(text){
 
-if(navigator.clipboard&&window.isSecureContext){
+ if(navigator.clipboard&&window.isSecureContext){
+  await navigator.clipboard.writeText(text);
+  return true;
+ }
 
-await navigator.clipboard.writeText(text);
-return true;
+ const temp=document.createElement("textarea");
+ temp.value=text;
+ temp.style.position="fixed";
+ temp.style.opacity="0";
 
+ document.body.appendChild(temp);
+ temp.select();
+
+ const copied=document.execCommand("copy");
+ temp.remove();
+
+ if(!copied)throw new Error("Clipboard unavailable.");
+
+ return true;
 }
 
-const temp=document.createElement("textarea");
-
-temp.value=text;
-temp.style.position="fixed";
-temp.style.opacity="0";
-
-document.body.appendChild(temp);
-temp.select();
-
-const copied=document.execCommand("copy");
-
-temp.remove();
-
-if(!copied){
-throw new Error("Clipboard unavailable.");
-}
-
-return true;
-
-}
-
-/* COMPLETE SHARE PROCESS */
+/* SHARE PROCESS */
 
 $("shareBtn").addEventListener("click",async()=>{
 
-const originalLink=createShareLink();
+ const originalLink=createShareLink();
+ if(!originalLink)return;
 
-if(!originalLink)return;
+ const button=$("shareBtn");
 
-const button=$("shareBtn");
+ button.disabled=true;
+ button.textContent="CREATING SHORT LINK...";
 
-button.disabled=true;
-button.textContent="CREATING SHORT LINK...";
+ let finalLink=originalLink;
+ let shortened=false;
 
-let finalLink=originalLink;
-let shortened=false;
+ try{
 
-try{
+  try{
+   finalLink=await shortenWithIsGd(originalLink);
+   shortened=true;
+  }catch(error){
+   console.warn("URL shortening failed:",error);
+  }
 
-try{
+  try{
+   await copyToClipboard(finalLink);
+  }catch(error){
+   window.prompt("Copy your surprise link:",finalLink);
+  }
 
-finalLink=await shortenWithIsGd(originalLink);
-shortened=true;
+  button.textContent=shortened
+   ?"SHORT LINK COPIED ✓"
+   :"ORIGINAL LINK COPIED ✓";
 
-}catch(error){
+ }catch(error){
 
-console.warn("URL shortening failed:",error);
+  console.error("Sharing error:",error);
+  window.prompt("Copy your surprise link:",finalLink);
+  button.textContent="COPY SURPRISE LINK ♡";
 
-}
+ }finally{
 
-try{
+  button.disabled=false;
 
-await copyToClipboard(finalLink);
-
-}catch(error){
-
-window.prompt("Copy your surprise link:",finalLink);
-
-}
-
-button.textContent=shortened
-?"SHORT LINK COPIED ✓"
-:"ORIGINAL LINK COPIED ✓";
-
-setStatus(
-shortened
-?"Your short surprise link is ready! Send it to your person ♡"
-:"The shortening service couldn't process this link. Your original link is ready instead ♡"
-);
-
-}catch(error){
-
-console.error("Sharing error:",error);
-
-window.prompt("Copy your surprise link:",finalLink);
-
-button.textContent="COPY SURPRISE LINK ♡";
-
-}finally{
-
-button.disabled=false;
-
-}
-
+ }
 });
 
 /* DOWNLOAD POSTCARD */
 
 $("downloadBtn").addEventListener("click",async()=>{
 
-if(!surprise)return;
+ if(!surprise)return;
 
-try{
+ try{
 
-const canvas=await drawPostcardCanvas(surprise);
+  const canvas=await drawPostcardCanvas(surprise);
 
-const link=document.createElement("a");
+  const link=document.createElement("a");
+  link.download="new-year-postcard.png";
+  link.href=canvas.toDataURL("image/png");
 
-link.download="new-year-postcard.png";
-link.href=canvas.toDataURL("image/png");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 
-document.body.appendChild(link);
-link.click();
-link.remove();
+ }catch(error){
 
-}catch(error){
+  console.error(error);
+  window.print();
 
-console.error(error);
-window.print();
-
-}
-
+ }
 });
 
 function loadImage(src){
 
-return new Promise(resolve=>{
+ return new Promise(resolve=>{
 
-const img=new Image();
+  const img=new Image();
 
-img.onload=()=>resolve(img);
-img.onerror=()=>resolve(null);
+  img.onload=()=>resolve(img);
+  img.onerror=()=>resolve(null);
 
-img.src=src;
-
-});
-
+  img.src=src;
+ });
 }
 
 function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
 
-const words=text.split(/\s+/);
-let line="";
-let lines=0;
+ const words=text.split(/\s+/);
+ let line="";
+ let lines=0;
 
-for(const word of words){
+ for(const word of words){
 
-const test=line?`${line} ${word}`:word;
+  const test=line?`${line} ${word}`:word;
 
-if(ctx.measureText(test).width>maxWidth&&line){
+  if(ctx.measureText(test).width>maxWidth&&line){
 
-ctx.fillText(line,x,y);
-line=word;
-y+=lineHeight;
-lines++;
+   ctx.fillText(line,x,y);
+   line=word;
+   y+=lineHeight;
+   lines++;
 
-if(lines>=maxLines-1)break;
+   if(lines>=maxLines-1)break;
 
-}else{
+  }else{
+   line=test;
+  }
+ }
 
-line=test;
-
-}
-
-}
-
-if(line&&lines<maxLines){
-ctx.fillText(line,x,y);
-}
-
+ if(line&&lines<maxLines){
+  ctx.fillText(line,x,y);
+ }
 }
 
 /* POSTCARD CANVAS */
 
 async function drawPostcardCanvas(data){
 
-const width=1200,height=1000;
+ const width=1200,height=1000;
 
-const canvas=document.createElement("canvas");
-const ctx=canvas.getContext("2d");
+ const canvas=document.createElement("canvas");
+ const ctx=canvas.getContext("2d");
 
-canvas.width=width;
-canvas.height=height;
+ canvas.width=width;
+ canvas.height=height;
 
-ctx.fillStyle="#f8f0e3";
-ctx.fillRect(0,0,width,height);
+ ctx.fillStyle="#f8f0e3";
+ ctx.fillRect(0,0,width,height);
 
-ctx.fillStyle="#f3e8d6";
-ctx.fillRect(35,35,width-70,height-70);
+ ctx.fillStyle="#f3e8d6";
+ ctx.fillRect(35,35,width-70,height-70);
 
-ctx.strokeStyle="#cbb89d";
-ctx.lineWidth=2;
-ctx.strokeRect(55,55,width-110,height-110);
+ ctx.strokeStyle="#cbb89d";
+ ctx.lineWidth=2;
+ ctx.strokeRect(55,55,width-110,height-110);
 
-ctx.fillStyle="#8c6b54";
-ctx.font="18px Arial";
-ctx.textAlign="left";
-ctx.fillText("A COLLECTION OF MEMORIES",90,110);
+ ctx.fillStyle="#8c6b54";
+ ctx.font="18px Arial";
+ ctx.textAlign="left";
+ ctx.fillText("A COLLECTION OF MEMORIES",90,110);
 
-ctx.textAlign="right";
-ctx.fillText("31.12.2026",width-90,110);
+ ctx.textAlign="right";
+ ctx.fillText("31.12.2026",width-90,110);
 
-ctx.textAlign="center";
-ctx.fillStyle=palettes[data.colour].main;
-ctx.font="64px Georgia";
-ctx.fillText("Hello, 2027.",width/2,215);
+ ctx.textAlign="center";
+ ctx.fillStyle=palettes[data.colour].main;
+ ctx.font="64px Georgia";
+ ctx.fillText("Hello, 2027.",width/2,215);
 
-ctx.fillStyle="#8a705c";
-ctx.font="32px Georgia";
-ctx.fillText(`To ${data.to}, with love.`,width/2,270);
+ ctx.fillStyle="#8a705c";
+ ctx.font="32px Georgia";
+ ctx.fillText(`To ${data.to}, with love.`,width/2,270);
 
-const images=(await Promise.all(data.photos.slice(0,2).map(loadImage))).filter(Boolean);
+ const images=(await Promise.all(data.photos.slice(0,2).map(loadImage))).filter(Boolean);
 
-const startY=320,gap=24,framePad=10,photoH=205;
+ const startY=320,gap=24,framePad=10,photoH=205;
 
-if(images.length){
+ if(images.length){
 
-const cols=images.length===1?1:2;
-const frameW=cols===1?470:390;
-const totalW=cols*frameW+(cols-1)*gap;
-const startX=(width-totalW)/2;
+  const cols=images.length===1?1:2;
+  const frameW=cols===1?470:390;
+  const totalW=cols*frameW+(cols-1)*gap;
+  const startX=(width-totalW)/2;
 
-images.forEach((img,index)=>{
+  images.forEach((img,index)=>{
 
-const col=index%cols;
-const row=Math.floor(index/cols);
+   const col=index%cols;
+   const x=startX+col*(frameW+gap);
+   const y=startY;
 
-const x=startX+col*(frameW+gap);
-const y=startY+row*(photoH+45);
+   ctx.save();
 
-ctx.save();
+   ctx.translate(x+frameW/2,y+photoH/2);
+   ctx.rotate(index%2?.025:-.025);
 
-ctx.translate(x+frameW/2,y+photoH/2);
-ctx.rotate(index%2 ? .025 : -.025);
+   ctx.fillStyle="#fffdf7";
+   ctx.fillRect(
+    -frameW/2-framePad,
+    -photoH/2-framePad,
+    frameW+framePad*2,
+    photoH+framePad*2+18
+   );
 
-ctx.fillStyle="#fffdf7";
-ctx.fillRect(
--frameW/2-framePad,
--photoH/2-framePad,
-frameW+framePad*2,
-photoH+framePad*2+18
-);
+   ctx.save();
 
-ctx.save();
+   if(data.photoStyle==="bw"){
+    ctx.filter="grayscale(100%)";
+   }
 
-if(data.photoStyle==="bw"){
-ctx.filter="grayscale(100%)";
-}
+   const ratio=Math.max(frameW/img.width,photoH/img.height);
+   const sw=frameW/ratio;
+   const sh=photoH/ratio;
 
-const ratio=Math.max(frameW/img.width,photoH/img.height);
+   ctx.drawImage(
+    img,
+    (img.width-sw)/2,
+    (img.height-sh)/2,
+    sw,
+    sh,
+    -frameW/2,
+    -photoH/2,
+    frameW,
+    photoH
+   );
 
-const sw=frameW/ratio;
-const sh=photoH/ratio;
+   ctx.restore();
+   ctx.restore();
 
-ctx.drawImage(
-img,
-(img.width-sw)/2,
-(img.height-sh)/2,
-sw,
-sh,
--frameW/2,
--photoH/2,
-frameW,
-photoH
-);
+  });
 
-ctx.restore();
-ctx.restore();
+ }else{
 
-});
+  ctx.fillStyle="#eadcc9";
+  ctx.fillRect(390,360,420,180);
 
-}else{
+  ctx.fillStyle="#9c8069";
+  ctx.font="38px Georgia";
+  ctx.fillText("Our memories ♡",600,465);
 
-ctx.fillStyle="#eadcc9";
-ctx.fillRect(390,360,420,180);
+ }
 
-ctx.fillStyle="#9c8069";
-ctx.font="38px Georgia";
-ctx.fillText("Our memories ♡",600,465);
+ const noteY=700;
 
-}
+ ctx.fillStyle="#765a4c";
+ ctx.font="30px Georgia";
+ ctx.textAlign="center";
 
-const noteY=700;
+ const note=data.were
+  ?`To my ${data.were} — here's to another year of memories.`
+  :"A little reminder that you are appreciated.";
 
-ctx.fillStyle="#765a4c";
-ctx.font="30px Georgia";
-ctx.textAlign="center";
+ drawWrappedText(ctx,note,width/2,noteY,930,40,2);
 
-const note=data.were
-?`To my ${data.were} — here's to another year of memories.`
-:"A little reminder that you are appreciated.";
+ ctx.fillStyle=palettes[data.colour].main;
+ ctx.font="27px Georgia";
+ ctx.fillText(`Made with love, ${data.from} ♥`,width/2,940);
 
-drawWrappedText(ctx,note,width/2,noteY,930,40,2);
-
-ctx.fillStyle=palettes[data.colour].main;
-ctx.font="27px Georgia";
-ctx.fillText(`Made with love, ${data.from} ♥`,width/2,940);
-
-return canvas;
-
+ return canvas;
 }
 
 /* LOAD SHARED SURPRISE */
 
 function loadSharedSurprise(){
 
-const params=new URLSearchParams(location.search);
+ const params=new URLSearchParams(location.search);
 
-const token=params.get("t")||
-(location.hash.startsWith("#t=")
-?location.hash.slice(3)
-:null);
+ const token=params.get("t")||
+  (location.hash.startsWith("#t=")?location.hash.slice(3):null);
 
-if(!token)return;
+ if(!token)return;
 
-try{
+ try{
 
-const data=JSON.parse(decodeBase64Url(token));
+  const data=JSON.parse(decodeBase64Url(token));
 
-if(!data||typeof data!=="object"||!Array.isArray(data.photos)){
-throw new Error("Invalid surprise data");
-}
+  if(!data||typeof data!=="object"||!Array.isArray(data.photos)){
+   throw new Error("Invalid surprise data");
+  }
 
-data.photos=data.photos
-.filter(photo=>
-typeof photo==="string"&&
-/^(data:image\/(jpeg|png|webp);base64,)/i.test(photo)
-)
-.slice(0,2);
+  // Only allow HTTPS Cloudinary URLs for shared images.
+  data.photos=data.photos
+   .filter(photo=>
+    typeof photo==="string"&&
+    /^https:\/\/res\.cloudinary\.com\/[a-zA-Z0-9_-]+\/image\/upload\//i.test(photo)
+   )
+   .slice(0,2);
 
-data.to=String(data.to||"Someone special").slice(0,60);
-data.were=String(data.were||"").slice(0,100);
-data.note=String(data.note||"").slice(0,1400);
-data.from=String(data.from||"Someone who cares").slice(0,60);
+  data.to=String(data.to||"Someone special").slice(0,60);
+  data.were=String(data.were||"").slice(0,100);
+  data.note=String(data.note||"").slice(0,1400);
+  data.from=String(data.from||"Someone who cares").slice(0,60);
 
-data.colour=palettes[data.colour]?data.colour:"wine";
-data.photoStyle=data.photoStyle==="bw"?"bw":"colour";
+  data.colour=palettes[data.colour]?data.colour:"wine";
+  data.photoStyle=data.photoStyle==="bw"?"bw":"colour";
 
-surprise=data;
+  surprise=data;
 
-applyPalette(data);
-updateLetterAndPostcard(data);
+  applyPalette(data);
+  updateLetterAndPostcard(data);
 
-showScreen("envelopeScreen");
+  showScreen("envelopeScreen");
 
-}catch(error){
+ }catch(error){
 
-console.error("Unable to open shared surprise:",error);
+  console.error("Unable to open shared surprise:",error);
 
-showScreen("creator");
+  showScreen("creator");
 
-setStatus(
-"This surprise link appears to be invalid or incomplete. Ask the sender to create a new link.",
-true
-);
-
-}
-
+  setStatus(
+   "This surprise link appears to be invalid or incomplete. Ask the sender to create a new link.",
+   true
+  );
+ }
 }
 
 loadSharedSurprise();
