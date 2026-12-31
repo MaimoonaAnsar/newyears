@@ -33,11 +33,77 @@ button{cursor:pointer}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--wine)}
 .field small{display:block;margin-top:6px;color:#99877c;font-size:11px}
 
-.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.photo-slot{position:relative;aspect-ratio:1;overflow:hidden;border:1px dashed #c8b5a5;border-radius:9px;background:#f0e6d9}
-.photo-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.photo-slot img{width:100%;height:100%;object-fit:cover}
-.photo-slot span{position:absolute;inset:0;display:grid;place-items:center;color:#9b8171;font-size:25px;pointer-events:none}
+/* MEMORIES UPLOAD SECTION */
+
+.memories-decor{
+    position:relative;
+    padding:32px 20px;
+    border:1px solid #e7d7c8;
+    border-radius:14px;
+    background:linear-gradient(145deg,#fffaf3,#f2e5d8);
+    overflow:hidden;
+}
+
+.photo-grid{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    max-width:360px;
+    margin:auto;
+}
+
+.photo-slot{
+    position:relative;
+    aspect-ratio:1;
+    overflow:hidden;
+    border:1px dashed #b99b88;
+    border-radius:12px;
+    background:#fffaf4;
+    box-shadow:0 4px 12px #76513a12;
+}
+
+.photo-slot input{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    cursor:pointer;
+}
+
+.photo-slot img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-slot span{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    color:#a47c79;
+    font-size:30px;
+    pointer-events:none;
+}
+
+.decor-heart,.decor-sparkle{
+    position:absolute;
+    pointer-events:none;
+    color:#b77d82;
+    opacity:.65;
+}
+
+.decor-heart{font-size:25px}
+.decor-sparkle{color:#bd9561;font-size:23px}
+
+.heart-one{top:12px;left:20px;transform:rotate(-15deg)}
+.heart-two{right:22px;top:48px;font-size:17px;transform:rotate(12deg)}
+.heart-three{bottom:12px;left:48%;font-size:17px}
+.sparkle-one{top:17px;right:65px}
+.sparkle-two{bottom:18px;right:24px}
 
 .primary-btn{width:100%;margin-top:28px;padding:15px 20px;border:0;border-radius:8px;background:var(--wine);color:white;font-weight:700;transition:.2s}
 .primary-btn:hover{background:var(--wine-dark);transform:translateY(-2px)}
@@ -100,6 +166,8 @@ button{cursor:pointer}
 .postcard-inner{padding:17px}
 .photo-frame img{height:110px}
 .postcard{padding:12px}
+.memories-decor{padding:28px 14px}
+.photo-grid{gap:12px}
 }
 @media print{
 body{background:white}
@@ -126,13 +194,28 @@ body{background:white}
 
 <div class="field">
 <label>ADD YOUR MEMORIES</label>
-<div class="photo-grid" id="photoGrid">
-<div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 1"></div>
-<div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 2"></div>
-<div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 3"></div>
-<div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 4"></div>
+
+<div class="memories-decor">
+    <span class="decor-heart heart-one">♡</span>
+    <span class="decor-sparkle sparkle-one">✦</span>
+    <span class="decor-heart heart-two">♥</span>
+    <span class="decor-sparkle sparkle-two">✧</span>
+    <span class="decor-heart heart-three">♡</span>
+
+    <div class="photo-grid" id="photoGrid">
+        <div class="photo-slot">
+            <span>+</span>
+            <input type="file" accept="image/*" aria-label="Add memory photo 1">
+        </div>
+
+        <div class="photo-slot">
+            <span>+</span>
+            <input type="file" accept="image/*" aria-label="Add memory photo 2">
+        </div>
+    </div>
 </div>
-<small>Up to four photos. Images are automatically resized and compressed for sharing.</small>
+
+<small>Choose up to two favourite memories to include in your surprise ♡</small>
 </div>
 
 <div class="field">
@@ -239,7 +322,7 @@ body{background:white}
 
 const $ = id => document.getElementById(id);
 
-let photos = [null,null,null,null];
+let photos = [null,null];
 let surprise = null;
 
 const palettes = {
@@ -362,7 +445,7 @@ note:$("note").value.trim(),
 from:$("from").value.trim()||"Someone who cares",
 colour:$("colour").value,
 photoStyle:$("photoStyle").value,
-photos:photos.filter(Boolean)
+photos:photos.filter(Boolean).slice(0,2)
 };
 }
 
@@ -436,7 +519,7 @@ return;
 
 const filter=data.photoStyle==="bw"?"grayscale(100%)":"none";
 
-data.photos.forEach((src,index)=>{
+data.photos.slice(0,2).forEach((src,index)=>{
 
 const frame=document.createElement("div");
 frame.className="photo-frame";
@@ -482,7 +565,7 @@ showScreen("postcardScreen");
 $("backBtn").addEventListener("click",()=>{
 
 surprise=null;
-photos=[null,null,null,null];
+photos=[null,null];
 
 document.querySelectorAll(".photo-slot").forEach(slot=>{
 
@@ -560,8 +643,6 @@ return null;
 
 const encoded=encodeBase64Url(json);
 
-// New links use a query parameter.
-// This keeps the complete surprise inside the URL.
 return `${location.origin}${location.pathname}?t=${encoded}`;
 
 }catch(error){
@@ -697,8 +778,6 @@ let shortened=false;
 
 try{
 
-// First attempt to shorten the URL.
-
 try{
 
 finalLink=await shortenWithIsGd(originalLink);
@@ -709,8 +788,6 @@ shortened=true;
 console.warn("URL shortening failed:",error);
 
 }
-
-// Copy either the shortened link or the original working link.
 
 try{
 
@@ -863,15 +940,13 @@ ctx.fillStyle="#8a705c";
 ctx.font="32px Georgia";
 ctx.fillText(`To ${data.to}, with love.`,width/2,270);
 
-const images=(await Promise.all(data.photos.map(loadImage))).filter(Boolean);
+const images=(await Promise.all(data.photos.slice(0,2).map(loadImage))).filter(Boolean);
 
 const startY=320,gap=24,framePad=10,photoH=205;
 
 if(images.length){
 
 const cols=images.length===1?1:2;
-const rows=Math.ceil(images.length/cols);
-
 const frameW=cols===1?470:390;
 const totalW=cols*frameW+(cols-1)*gap;
 const startX=(width-totalW)/2;
@@ -887,7 +962,7 @@ const y=startY+row*(photoH+45);
 ctx.save();
 
 ctx.translate(x+frameW/2,y+photoH/2);
-ctx.rotate(index%2?.025:-.025);
+ctx.rotate(index%2 ? .025 : -.025);
 
 ctx.fillStyle="#fffdf7";
 ctx.fillRect(
@@ -936,7 +1011,7 @@ ctx.fillText("Our memories ♡",600,465);
 
 }
 
-const noteY=images.length>2?855:700;
+const noteY=700;
 
 ctx.fillStyle="#765a4c";
 ctx.font="30px Georgia";
@@ -960,8 +1035,6 @@ return canvas;
 
 function loadSharedSurprise(){
 
-// Accept new query-based links and old fragment-based links.
-
 const params=new URLSearchParams(location.search);
 
 const token=params.get("t")||
@@ -984,7 +1057,7 @@ data.photos=data.photos
 typeof photo==="string"&&
 /^(data:image\/(jpeg|png|webp);base64,)/i.test(photo)
 )
-.slice(0,4);
+.slice(0,2);
 
 data.to=String(data.to||"Someone special").slice(0,60);
 data.were=String(data.were||"").slice(0,100);
@@ -1015,8 +1088,6 @@ true
 }
 
 }
-
-// Automatically check whether the visitor opened a shared surprise.
 
 loadSharedSurprise();
 
